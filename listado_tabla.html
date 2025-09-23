@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <title>Listado (Tabla) – GameStore Digital</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="styles.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script defer src="js/app.js"></script>
 </head>
 <body>
 <header class="header">
@@ -14,14 +15,13 @@
       <a href="index.html">Inicio</a>
       <a href="listado_tabla.html" aria-current="page">Listado (Tabla)</a>
       <a href="listado_box.html">Listado (Box)</a>
-      <a href="comprar.html">Comprar</a>
+      <a href="comprar.html">Comprar <span id="cart-badge" class="tag" style="margin-left:4px;display:none"></span></a>
     </div>
   </nav>
 </header>
 
 <main class="container section">
   <h2>Catálogo – Vista Tabla</h2>
-  <p class="lead">Vista ideal para comparar rápidamente.</p>
 
   <table class="table">
     <thead>
@@ -43,7 +43,7 @@
         <td class="price">$39.999</td>
         <td class="actions">
           <a class="btn secondary" href="producto_gow.html">Ver ficha</a>
-          <a class="btn" href="#">Comprar</a>
+          <a class="btn" href="comprar.html?id=gow">Comprar</a>
         </td>
       </tr>
       <tr>
@@ -54,7 +54,7 @@
         <td class="price">$24.999</td>
         <td class="actions">
           <a class="btn secondary" href="producto_tlou2.html">Ver ficha</a>
-          <a class="btn" href="#">Comprar</a>
+          <a class="btn" href="comprar.html?id=tlou2">Comprar</a>
         </td>
       </tr>
       <tr>
@@ -65,7 +65,7 @@
         <td class="price">$49.999</td>
         <td class="actions">
           <a class="btn secondary" href="producto_spiderman2.html">Ver ficha</a>
-          <a class="btn" href="#">Comprar</a>
+          <a class="btn" href="comprar.html?id=spiderman2">Comprar</a>
         </td>
       </tr>
     </tbody>

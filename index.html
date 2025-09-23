@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <title>GameStore Digital – PS4/PS5</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="styles.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script defer src="js/app.js"></script>
 </head>
 <body>
 <header class="header">
@@ -14,7 +15,7 @@
       <a href="index.html" aria-current="page">Inicio</a>
       <a href="listado_tabla.html">Listado (Tabla)</a>
       <a href="listado_box.html">Listado (Box)</a>
-      <a href="comprar.html">Comprar</a>
+      <a href="comprar.html">Comprar <span id="cart-badge" class="tag" style="margin-left:4px;display:none"></span></a>
     </div>
   </nav>
 </header>
@@ -37,7 +38,6 @@
 
   <section class="section">
     <h2>Destacados</h2>
-    <p class="lead">Algunas recomendaciones para empezar.</p>
     <div class="grid">
       <article class="card">
         <img src="assets/gow-ragnarok.jpg" alt="God of War Ragnarök">
@@ -49,7 +49,7 @@
           <span class="price">$39.999</span>
           <div class="actions">
             <a class="btn secondary" href="producto_gow.html">Ver ficha</a>
-            <a class="btn" href="#">Comprar</a>
+            <a class="btn" href="comprar.html?id=gow">Comprar</a>
           </div>
         </div>
       </article>
@@ -64,7 +64,7 @@
           <span class="price">$24.999</span>
           <div class="actions">
             <a class="btn secondary" href="producto_tlou2.html">Ver ficha</a>
-            <a class="btn" href="#">Comprar</a>
+            <a class="btn" href="comprar.html?id=tlou2">Comprar</a>
           </div>
         </div>
       </article>
@@ -79,7 +79,7 @@
           <span class="price">$49.999</span>
           <div class="actions">
             <a class="btn secondary" href="producto_spiderman2.html">Ver ficha</a>
-            <a class="btn" href="#">Comprar</a>
+            <a class="btn" href="comprar.html?id=spiderman2">Comprar</a>
           </div>
         </div>
       </article>
