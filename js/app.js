@@ -7,19 +7,19 @@ const PRODUCTS = {
   gow: {
     id: "gow",
     title: "God of War Ragnarök",
-    price: 39999,
+    price: 30000,
     platform: "PS5"
   },
   tlou2: {
     id: "tlou2",
     title: "The Last of Us Parte II",
-    price: 24999,
+    price: 25000,
     platform: "PS4"
   },
   spiderman2: {
     id: "spiderman2",
     title: "Marvel’s Spider-Man 2",
-    price: 49999,
+    price: 50000,
     platform: "PS5"
   }
 };
@@ -149,16 +149,42 @@ function setupPurchasePage() {
     total += subtotal;
 
     const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${p.title}</td>
-      <td><span class="tag">${p.platform}</span></td>
-      <td>${qty}</td>
-      <td class="price">${money(p.price)}</td>
-      <td class="price">${money(subtotal)}</td>
-    `;
-    tableBody.appendChild(tr);
+tr.innerHTML = `
+  <td>${p.title}</td>
+  <td><span class="tag">${p.platform}</span></td>
+  <td>${qty}</td>
+  <td class="price">${money(p.price)}</td>
+  <td class="price">${money(subtotal)}</td>
+  <td><button class="btn small danger" onclick="removeFromCart('${id}')">Eliminar</button></td>
+`;
+tableBody.appendChild(tr);
+
   });
 
   const totalEl = qs("#total-compra");
   if (totalEl) totalEl.textContent = money(total);
+}
+function removeFromCart(id) {
+  let cart = readCart();
+  cart = cart.filter(item => item.id !== id);
+  saveCart(cart);
+  setupPurchasePage(); // refresca la tabla
+}
+
+function clearCart() {
+  localStorage.removeItem(CART_KEY);
+  renderCartBadge();
+  setupPurchasePage();
+}
+function removeFromCart(id) {
+  let cart = readCart();
+  cart = cart.filter(item => item.id !== id);
+  saveCart(cart);
+  setupPurchasePage(); // refresca la tabla
+}
+
+function clearCart() {
+  localStorage.removeItem(CART_KEY);
+  renderCartBadge();
+  setupPurchasePage();
 }
